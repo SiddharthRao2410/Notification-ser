@@ -1,0 +1,8 @@
+# Static Assets
+This directory contains static assets used by the Notification Service,
+such as company logos, email icons, and CSS files for email templates.
+
+## TODO
+- Add company logo files.
+- Add email icon assets.
+- Add any inline CSS files for email templates.

@@ -1,0 +1,59 @@
+# ==============================================================
+# Docker Compose — TestMate Notification Service
+# ==============================================================
+# Usage:
+#   docker-compose up        # Start all services
+#   docker-compose up -d     # Start in detached mode
+#   docker-compose down      # Stop all services
+#   docker-compose logs -f   # Follow logs
+# ==============================================================
+
+services:
+  # ── Notification Service ────────────────────────────────────────
+  notification-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: testmate-notification-service
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    env_file:
+      - .env
+    environment:
+      - APP_ENV=development
+      - APP_DEBUG=True
+    volumes:
+      - ./app:/app/app:ro          # Mount app code (read-only for dev)
+      - notification-logs:/app/logs # Persist logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8000/health').raise_for_status()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - testmate-network
+
+  # ── MailHog (Development SMTP Server) ───────────────────────────
+  # Captures all outgoing emails for development/testing.
+  # Web UI: http://localhost:8025
+  # SMTP:   localhost:1025
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: testmate-mailhog
+    ports:
+      - "1025:1025"    # SMTP
+      - "8025:8025"    # Web UI
+    networks:
+      - testmate-network
+
+# ── Volumes ──────────────────────────────────────────────────────
+volumes:
+  notification-logs:
+    driver: local
+
+# ── Networks ─────────────────────────────────────────────────────
+networks:
+  testmate-network:
+    driver: bridge

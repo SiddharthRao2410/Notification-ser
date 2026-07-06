@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %} — {{ project_name }}</title>
+    {% block head_extra %}{% endblock %}
+</head>
+<body style="margin: 0; padding: 0; background-color: #f4f7fa; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #f4f7fa;">
+        <tr>
+            <td align="center" style="padding: 40px 0;">
+                <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+
+                    <!-- Header -->
+                    <tr>
+                        <td style="background: {% block header_background %}linear-gradient(135deg, #6b7280, #4b5563){% endblock %}; padding: 40px 40px 30px; text-align: center;">
+                            <img src="{{ company_logo_url }}" alt="TestMate" width="120" style="margin-bottom: 20px;">
+                            {% block header_content %}{% endblock %}
+                        </td>
+                    </tr>
+
+                    <!-- Main Content Block -->
+                    {% block content %}{% endblock %}
+
+                    <!-- Footer -->
+                    <tr>
+                        <td style="background-color: #f9fafb; padding: 24px 40px; text-align: center; border-top: 1px solid #e5e7eb;">
+                            <p style="color: #9ca3af; font-size: 12px; margin: 0;">This is an automated notification from {{ project_name | default('TestMate') }}.</p>
+                            <p style="color: #9ca3af; font-size: 12px; margin: 4px 0 0;">© {{ current_year | default('2025') }} TestMate. All rights reserved.</p>
+                        </td>
+                    </tr>
+
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

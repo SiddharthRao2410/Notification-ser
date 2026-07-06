@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Execution Failed{% endblock %}
+
+{% block header_background %}linear-gradient(135deg, #ef4444, #dc2626){% endblock %}
+
+{% block header_content %}
+<h1 style="color: #ffffff; font-size: 28px; margin: 0 0 8px;">❌ Execution Failed</h1>
+<p style="color: #fecaca; font-size: 16px; margin: 0;">An infrastructure or engine failure occurred</p>
+{% endblock %}
+
+{% block content %}
+<!-- Greeting -->
+<tr>
+    <td style="padding: 30px 40px 10px;">
+        <p style="color: #374151; font-size: 16px; margin: 0;">Hi {{ recipient_name | default('there') }},</p>
+        <p style="color: #6b7280; font-size: 14px; margin: 10px 0 0;">The test execution for <strong>{{ project_name }}</strong> has failed due to an infrastructure or engine error. This is NOT a test failure — the execution engine itself encountered an issue.</p>
+    </td>
+</tr>
+
+<!-- AI Summary Card -->
+{% if ai_summary %}
+<tr>
+    <td style="padding: 10px 40px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background: linear-gradient(135deg, #eff6ff, #dbeafe); border-radius: 8px; border-left: 4px solid #3b82f6;">
+            <tr>
+                <td style="padding: 16px 20px;">
+                    <p style="color: #1e40af; font-size: 12px; font-weight: 700; text-transform: uppercase; margin: 0 0 8px;">🤖 AI Summary</p>
+                    <p style="color: #374151; font-size: 14px; line-height: 1.6; margin: 0;">{{ ai_summary }}</p>
+                </td>
+            </tr>
+        </table>
+    </td>
+</tr>
+{% endif %}
+
+<!-- Summary Stats -->
+<tr>
+    <td style="padding: 20px 40px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #fef2f2; border-radius: 8px; border: 1px solid #fecaca;">
+            <tr>
+                <td style="padding: 20px; text-align: center; width: 25%;">
+                    <p style="color: #6b7280; font-size: 12px; margin: 0; text-transform: uppercase;">Total</p>
+                    <p style="color: #111827; font-size: 28px; font-weight: 700; margin: 4px 0 0;">{{ total_tests }}</p>
+                </td>
+                <td style="padding: 20px; text-align: center; width: 25%;">
+                    <p style="color: #6b7280; font-size: 12px; margin: 0; text-transform: uppercase;">Passed</p>
+                    <p style="color: #059669; font-size: 28px; font-weight: 700; margin: 4px 0 0;">{{ passed }}</p>
+                </td>
+                <td style="padding: 20px; text-align: center; width: 25%;">
+                    <p style="color: #6b7280; font-size: 12px; margin: 0; text-transform: uppercase;">Failed</p>
+                    <p style="color: #dc2626; font-size: 28px; font-weight: 700; margin: 4px 0 0;">{{ failed }}</p>
+                </td>
+                <td style="padding: 20px; text-align: center; width: 25%;">
+                    <p style="color: #6b7280; font-size: 12px; margin: 0; text-transform: uppercase;">Skipped</p>
+                    <p style="color: #f59e0b; font-size: 28px; font-weight: 700; margin: 4px 0 0;">{{ skipped }}</p>
+                </td>
+            </tr>
+        </table>
+    </td>
+</tr>
+
+<!-- Details -->
+<tr>
+    <td style="padding: 10px 40px 20px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+            <tr>
+                <td style="padding: 8px 0; border-bottom: 1px solid #f3f4f6;">
+                    <span style="color: #6b7280; font-size: 13px;">Project</span>
+                    <span style="color: #111827; font-size: 13px; float: right; font-weight: 600;">{{ project_name }}</span>
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 8px 0; border-bottom: 1px solid #f3f4f6;">
+                    <span style="color: #6b7280; font-size: 13px;">Execution ID</span>
+                    <span style="color: #111827; font-size: 13px; float: right;">{{ execution_id }}</span>
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 8px 0; border-bottom: 1px solid #f3f4f6;">
+                    <span style="color: #6b7280; font-size: 13px;">Duration</span>
+                    <span style="color: #111827; font-size: 13px; float: right;">{{ duration | default('N/A') }}</span>
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 8px 0; border-bottom: 1px solid #f3f4f6;">
+                    <span style="color: #6b7280; font-size: 13px;">Environment</span>
+                    <span style="color: #111827; font-size: 13px; float: right;">{{ environment | default('N/A') }}</span>
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 8px 0;">
+                    <span style="color: #6b7280; font-size: 13px;">Browser</span>
+                    <span style="color: #111827; font-size: 13px; float: right;">{{ browser | default('N/A') }}</span>
+                </td>
+            </tr>
+        </table>
+    </td>
+</tr>
+
+<!-- CTA Buttons -->
+<tr>
+    <td style="padding: 10px 40px 30px; text-align: center;">
+        <a href="{{ dashboard_url }}" style="display: inline-block; background: linear-gradient(135deg, #ef4444, #dc2626); color: #ffffff; text-decoration: none; padding: 14px 28px; border-radius: 8px; font-size: 14px; font-weight: 600; letter-spacing: 0.5px; margin: 0 4px;">View Dashboard →</a>
+        {% if logs_url %}
+        <a href="{{ logs_url }}" style="display: inline-block; background: #f3f4f6; color: #374151; text-decoration: none; padding: 14px 28px; border-radius: 8px; font-size: 14px; font-weight: 600; letter-spacing: 0.5px; margin: 0 4px;">Download Logs</a>
+        {% endif %}
+    </td>
+</tr>
+{% endblock %}

@@ -1,0 +1,12 @@
+[INFO] 2026-06-21 21:00:00 - Launching test execution TM-1001 for ICICI Banking Portal
+[INFO] 2026-06-21 21:00:02 - Target environment: Production
+[INFO] 2026-06-21 21:00:02 - Browser: Chrome
+[INFO] 2026-06-21 21:00:05 - Running 245 test cases...
+[INFO] 2026-06-21 21:05:12 - Test 'Verify Login Dashboard' passed
+[INFO] 2026-06-21 21:10:15 - Test 'Login Flow' started
+[ERROR] 2026-06-21 21:10:45 - Test 'Login Flow' failed: Session expired unexpectedly
+[INFO] 2026-06-21 21:15:30 - Test 'Fund Transfer' started
+[ERROR] 2026-06-21 21:16:12 - Test 'Fund Transfer' failed: OTP validation failed
+[INFO] 2026-06-21 21:25:00 - Test 'Payment Integration' started
+[ERROR] 2026-06-21 21:26:00 - Test 'Payment Integration' failed: Timeout while validating payment confirmation
+[INFO] 2026-06-21 21:38:00 - Execution completed. 240 passed, 5 failed.
